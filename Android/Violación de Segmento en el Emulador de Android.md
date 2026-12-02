@@ -16,6 +16,11 @@ Este fallo es causado por tres conflictos simultáneos entre el SDK de Android y
 
 Para solucionarlo de raíz sin desestabilizar los drivers gráficos del sistema operativo, se debe forzar al emulador a usar el entorno compatible (**X11 + OpenGL**).
 
+**En un solo comando**
+```bash
+QT_QPA_PLATFORM=xcb ANDROID_EMULATOR_USE_SYSTEM_LIBS=1 emulator -avd Medium_Phone_API_37.2 -feature -Vulkan
+``` 
+
 ### Paso 1: Configurar las Variables de Entorno del Sistema
 Este paso obliga al emulador a usar el protocolo de ventanas compatible (`xcb`) y las librerías nativas de tu distribución Linux.
 
